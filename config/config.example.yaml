@@ -1,0 +1,32 @@
+server:
+  url: https://your-tableau-server.com
+  site: ""                        # leave blank for the default site
+  token_name: your-pat-name       # Personal Access Token name (Settings > Personal Access Tokens)
+  token_value: your-pat-value     # Personal Access Token value — store in env var in production
+  api_version: "3.19"             # REST API version — match your Tableau Server version
+
+thresholds:
+  stale_days: 90                  # content not accessed in N days is flagged as stale
+  extract_size_mb: 500            # extracts larger than this (MB) are flagged
+  min_views_for_extract: 5        # extracts with fewer views than this are "orphaned"
+  personal_space_threshold: 3     # workbooks per user in personal space before flagging
+
+output:
+  directory: ./output
+  include_usage_stats: true       # include view counts and last-accessed dates
+  top_n_largest: 20               # how many largest assets to show in the summary
+  previous_report: null           # path to prior audit report for trend comparison
+
+checks:
+  enabled:
+    - stale
+    - extracts
+    - governance
+    - permissions
+    - duplicates
+  # Set to false to skip individual checks:
+  stale: true
+  extracts: true
+  governance: true
+  permissions: true
+  duplicates: true

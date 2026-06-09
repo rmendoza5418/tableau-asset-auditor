@@ -1,0 +1,8 @@
+config/config.yaml
+output/*.html
+output/*.csv
+output/*.json
+output/raw/
+__pycache__/
+*.pyc
+.env
