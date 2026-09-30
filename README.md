@@ -1,5 +1,7 @@
 # Tableau Asset Auditor
 
+[![CI](https://github.com/rmendoza5418/tableau-asset-auditor/actions/workflows/ci.yml/badge.svg)](https://github.com/rmendoza5418/tableau-asset-auditor/actions/workflows/ci.yml)
+
 A Python CLI tool that connects to Tableau Server or Tableau Cloud and generates a comprehensive health report of your environment — flagging stale content, unused extracts, broken connections, and governance gaps.
 
 Built for BI teams managing large Tableau deployments where manual auditing is impractical at scale.
@@ -119,3 +121,12 @@ tableau-asset-auditor/
 - Credentials are loaded from `config.yaml` (gitignored) or environment variables
 - No data leaves your environment — the tool reads from your Tableau API and writes reports locally
 - Audit reports contain asset names and usage stats, not underlying data
+
+## Tests
+
+```bash
+pip install -r requirements.txt pytest
+pytest
+```
+
+Tests run automatically on every push and pull request through GitHub Actions.
